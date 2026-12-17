@@ -18,7 +18,7 @@
 <h1>График заявок<br>и поставок</h1>
 <p class="lead">Заполни дни по каждому филиалу и отправь готовое сообщение в WhatsApp.</p>
 </header>
-<div class="toprow"><strong>Филиалы · <span id="count">5</span></strong><button class="textbutton" id="reset" type="button">Вернуть исходные данные</button></div>
+<div class="toprow"><strong>Филиалы · <span id="count">5</span></strong><button class="textbutton" id="reset" type="button">Очистить поля</button></div>
 <form id="schedule" autocomplete="off">
 <div class="cards" id="cards"></div>
 </form>
@@ -34,11 +34,11 @@
 </div><p class="hint">Получатель: +7 708 340‑0580</p></div>
 <script>
 const branches=[
- {name:'ЛОБОДЫ',request:['Пн'],delivery:['Вт'],note:'Отгрузку осуществляем на следующий день. вне графика также можем отгрузить'},
- {name:'НУРКЕН',request:['Пн'],delivery:['Пн'],note:'Отгрузку осуществляем в день заявки. вне графика также можем отгрузить'},
- {name:'ПРИШАХТИНСК',request:['Пн'],delivery:['Ср'],note:'2 раза в месяц, через неделю'},
- {name:'ГОРНЯК',request:['Пн'],delivery:['Пн'],note:'2 раза в месяц, через неделю'},
- {name:'САРАНЬ',request:['Пн'],delivery:['Вт'],note:'2 раза в месяц, через неделю'}
+ {name:'ЛОБОДЫ',request:[],delivery:[],note:''},
+ {name:'НУРКЕН',request:[],delivery:[],note:''},
+ {name:'ПРИШАХТИНСК',request:[],delivery:[],note:''},
+ {name:'ГОРНЯК',request:[],delivery:[],note:''},
+ {name:'САРАНЬ',request:[],delivery:[],note:''}
 ];
 const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const cards=document.getElementById('cards');
@@ -48,7 +48,7 @@ function renderCards(){
 }
 cards.addEventListener('input',updateMessage);
 cards.addEventListener('click',e=>{const button=e.target.closest('.day-pick');if(!button)return;button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')==='true'?'false':'true');updateMessage();});
-function selectedDays(i,field){return Array.from(cards.querySelectorAll('.branch:nth-child('+(i+1)+') .day-pick[data-field="'+field+'"][aria-pressed="true"]')).map(button=>button.dataset.day).join(', ')||'—';}
+function selectedDays(i,field){return Array.from(cards.querySelectorAll('.branch:nth-child('+(i+1)+') .day-pick[data-field="'+field+'"][aria-pressed="true"]')).map(button=>button.dataset.day).join(', ');}
 function buildMessage(){
  const lines=['Здравствуйте!','','Отправляю заполненный график заявок и поставок по филиалам.',''];
  branches.forEach((b,i)=>{
