@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f2">
+<title>График поставок поставщику</title>
+<style>
+:root{--ink:#202921;--muted:#6f796f;--line:#dfe6de;--paper:#fff;--bg:#f3f6f1;--green:#176b45;--green2:#e8f4ec;--shadow:0 8px 28px #2437290c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,select,textarea{font:inherit}main{width:min(760px,100%);margin:auto;padding:20px 18px calc(110px + env(safe-area-inset-bottom))}.hero{padding:16px 2px 22px}.tag{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:30px;background:var(--green2);color:var(--green);font-size:13px;font-weight:700}.dot{width:8px;height:8px;background:#33a66b;border-radius:50%}h1{font-size:clamp(27px,7vw,39px);line-height:1.13;letter-spacing:-1.1px;margin:14px 0 9px}.lead{color:var(--muted);margin:0;max-width:48ch}.toprow{display:flex;justify-content:space-between;align-items:center;margin:17px 0 10px}.toprow strong{font-size:15px}.textbutton{border:0;background:transparent;color:var(--green);font-size:14px;font-weight:700;padding:8px 0}.cards{display:grid;gap:12px}.branch{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}.branch-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}.number{width:35px;height:35px;flex:none;border-radius:12px;background:#f0f3ed;color:#59645a;display:grid;place-items:center;font-weight:750;font-size:13px}.branch h2{font-size:17px;letter-spacing:.15px;margin:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 6px}.field select,.field textarea{display:block;width:100%;border:1px solid var(--line);background:#fbfcfa;color:var(--ink);border-radius:12px;outline:none}.field select{height:48px;padding:0 12px}.field textarea{resize:vertical;min-height:66px;padding:10px 12px;line-height:1.4}.field select:focus,.field textarea:focus{border-color:#5a9a72;box-shadow:0 0 0 3px #24744816}.note{margin-top:11px}.footnote{color:var(--muted);font-size:13px;padding:14px 2px 0}.preview{margin-top:20px;background:#eaf1e9;border:1px solid #dce8dc;border-radius:17px;padding:15px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.preview-head strong{font-size:14px}.preview pre{font:13px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#49564c;max-height:190px;overflow:auto}.preview-toggle{border:0;padding:5px 0;background:transparent;color:var(--green);font-size:13px;font-weight:700}.actions{display:flex;gap:10px;margin-top:11px}.secondary{min-height:48px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:white;color:var(--ink);font-weight:700}.bar{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#f7f9f5ed;backdrop-filter:blur(14px);border-top:1px solid var(--line)}.bar-inner{width:min(760px,100%);margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px}.send{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 18px;border:0;border-radius:15px;background:#188653;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 5px 13px #1886532e}.send:active{transform:scale(.99)}.wa{width:23px;height:23px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}.clear{min-height:54px;padding:0 13px;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);font-weight:700}.send.disabled{opacity:.55;pointer-events:none}.hint{text-align:center;color:var(--muted);font-size:12px;margin:9px 0 0}@media(min-width:700px){main{padding-top:30px}.hero{padding-bottom:25px}.cards{gap:14px}.branch{padding:18px 20px}.fields{grid-template-columns:1fr 1fr}.note textarea{min-height:58px}.preview pre{max-height:240px}}
+.day-field{min-width:0;border:0;padding:0;margin:0}.day-field legend{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 7px;padding:0}.day-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.day-pick{min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fbfcfa;color:#687268;font-size:14px;font-weight:700;touch-action:manipulation}.day-pick[aria-pressed="true"]{background:#e5f2e9;border-color:#80b091;color:#155c3a;box-shadow:inset 0 0 0 1px #80b091}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<span class="tag"><span class="dot"></span> Форма для поставщика</span>
+<h1>График заявок<br>и поставок</h1>
+<p class="lead">Заполни дни по каждому филиалу и отправь готовое сообщение в WhatsApp.</p>
+</header>
+<div class="toprow"><strong>Филиалы · <span id="count">5</span></strong><button class="textbutton" id="reset" type="button">Вернуть исходные данные</button></div>
+<form id="schedule" autocomplete="off">
+<div class="cards" id="cards"></div>
+</form>
+<section class="preview" aria-label="Предпросмотр сообщения">
+<div class="preview-head"><strong>Сообщение поставщику</strong><button class="preview-toggle" id="togglePreview" type="button">Свернуть</button></div>
+<pre id="message"></pre>
+</section>
+<p class="footnote">WhatsApp откроется с готовым текстом. Проверь сообщение и нажми «Отправить» в приложении.</p>
+</main>
+<div class="bar"><div class="bar-inner">
+<a class="send" id="send" target="_blank" rel="noopener" href="#"><span class="wa">↗</span><span>Отправить в WhatsApp</span></a>
+<button class="clear" id="clear" type="button">Очистить</button>
+</div><p class="hint">Получатель: +7 708 340‑0580</p></div>
+<script>
+const branches=[
+ {name:'ЛОБОДЫ',request:['Пн'],delivery:['Вт'],note:'Отгрузку осуществляем на следующий день. вне графика также можем отгрузить'},
+ {name:'НУРКЕН',request:['Пн'],delivery:['Пн'],note:'Отгрузку осуществляем в день заявки. вне графика также можем отгрузить'},
+ {name:'ПРИШАХТИНСК',request:['Пн'],delivery:['Ср'],note:'2 раза в месяц, через неделю'},
+ {name:'ГОРНЯК',request:['Пн'],delivery:['Пн'],note:'2 раза в месяц, через неделю'},
+ {name:'САРАНЬ',request:['Пн'],delivery:['Вт'],note:'2 раза в месяц, через неделю'}
+];
+const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const cards=document.getElementById('cards');
+function dayButtons(current,field){return days.map(day=>'<button class="day-pick" type="button" data-field="'+field+'" data-day="'+day+'" aria-pressed="'+(current.includes(day)?'true':'false')+'">'+day+'</button>').join('');}
+function renderCards(){
+ cards.innerHTML=branches.map((b,i)=>'<section class="branch" aria-labelledby="branch-'+i+'"><div class="branch-head"><span class="number">'+String(i+1).padStart(2,'0')+'</span><h2 id="branch-'+i+'">'+b.name+'</h2></div><div class="fields"><fieldset class="day-field"><legend>Дни заявки · можно несколько</legend><div class="day-buttons" role="group" aria-label="Дни заявки, '+b.name+'">'+dayButtons(b.request,'request')+'</div></fieldset><fieldset class="day-field"><legend>Дни поставки · можно несколько</legend><div class="day-buttons" role="group" aria-label="Дни поставки, '+b.name+'">'+dayButtons(b.delivery,'delivery')+'</div></fieldset></div><div class="field note"><label for="note-'+i+'">Примечание</label><textarea id="note-'+i+'" data-field="note" rows="2" placeholder="Например: 2 раза в месяц, через неделю">'+b.note+'</textarea></div></section>').join('');
+}
+cards.addEventListener('input',updateMessage);
+cards.addEventListener('click',e=>{const button=e.target.closest('.day-pick');if(!button)return;button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')==='true'?'false':'true');updateMessage();});
+function selectedDays(i,field){return Array.from(cards.querySelectorAll('.branch:nth-child('+(i+1)+') .day-pick[data-field="'+field+'"][aria-pressed="true"]')).map(button=>button.dataset.day).join(', ')||'—';}
+function buildMessage(){
+ const lines=['Здравствуйте!','','Отправляю заполненный график заявок и поставок по филиалам.',''];
+ branches.forEach((b,i)=>{
+  lines.push(b.name,'День заявки: '+selectedDays(i,'request'),'День поставки: '+selectedDays(i,'delivery'),'Примечание: '+document.getElementById('note-'+i).value.trim(),'');
+ });
+ lines.push('Спасибо! Будем признательны за заполненную информацию.');
+ return lines.join('\n');
+}
+function updateMessage(){const text=buildMessage();document.getElementById('message').textContent=text;document.getElementById('send').href='https://wa.me/77083400580?text='+encodeURIComponent(text);}
+document.getElementById('reset').onclick=()=>{renderCards();updateMessage();};
+document.getElementById('clear').onclick=()=>{cards.querySelectorAll('.day-pick').forEach(button=>button.setAttribute('aria-pressed','false'));cards.querySelectorAll('.note textarea').forEach(input=>input.value='');updateMessage();};
+document.getElementById('togglePreview').onclick=e=>{const pre=document.getElementById('message'),hidden=pre.hidden;pre.hidden=!hidden;e.currentTarget.textContent=hidden?'Свернуть':'Показать';};
+renderCards();updateMessage();
+</script>
+</body>
+</html>
+
